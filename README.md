@@ -18,7 +18,7 @@ In `docs/index.html`, find sections by their IDs.
 
 | Section | What to edit |
 | --- | --- |
-| `#hero` | Title, date, introduction and hero image. Update the date in the page title, metadata and timetable too. If replacing the image, update both WebP files, dimensions and alternative text. Adjust the crop in `docs/styles.css`. |
+| `#hero` | Title, date, introduction and hero image. Update the date in the page title, metadata and timetable too. Set the countdown target separately in `data-countdown-to` with the correct Bulgarian UTC offset. The timer is set to 14:00 on the wedding day (EEST, UTC+03:00). If replacing the image, update both WebP files, dimensions and alternative text. Adjust the crop in `docs/styles.css`. |
 | `#timetable` | Add or edit timeline entries in chronological order. Keep the displayed time and the `datetime` attribute in sync. |
 | `#story` | Edit the paragraphs inside `.prose`. |
 | `#guests-of-honor` | Replace the pending messages with approved names and descriptions. |
