@@ -60,3 +60,35 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
+function playInvitation() {
+  const root = document.documentElement;
+  if (!root.classList.contains('invitation-pending')) return;
+
+  const cover = document.querySelector('.invitation-cover');
+  const listeners = new AbortController();
+  const options = { signal: listeners.signal };
+
+  function finish() {
+    root.classList.remove('invitation-pending', 'invitation-running');
+    listeners.abort();
+  }
+
+  if (window.scrollY > 0) {
+    finish();
+    return;
+  }
+
+  cover.addEventListener('animationend', (event) => {
+    if (event.target === cover && event.animationName === 'invitation-complete') finish();
+  }, options);
+  cover.addEventListener('pointerdown', finish, options);
+  document.addEventListener('focusin', finish, options);
+  window.addEventListener('scroll', finish, { ...options, passive: true });
+  window.addEventListener('resize', finish, options);
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', finish, options);
+
+  root.classList.replace('invitation-pending', 'invitation-running');
+}
+
+playInvitation();
