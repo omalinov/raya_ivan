@@ -18,15 +18,15 @@ In `docs/index.html`, find sections by their IDs.
 
 | Section | What to edit |
 | --- | --- |
-| `#hero` | Title, date, introduction and hero image. Update the date in the page title, metadata and timetable too. Set the countdown target separately in `data-countdown-to` with the correct Bulgarian UTC offset. The timer is set to 14:00 on the wedding day (EEST, UTC+03:00). If replacing the image, update both WebP files, dimensions and alternative text. Adjust the crop in `docs/styles.css`. |
+| `#hero` | Title, date and introduction. Update the date in the page title, metadata and timetable too. Set the countdown target separately in `data-countdown-to` with the correct Bulgarian UTC offset. The timer is set to 14:00 on the wedding day (EEST, UTC+03:00). |
 | `#timetable` | Add or edit timeline entries in chronological order. Keep the displayed time and the `datetime` attribute in sync. |
-| `#story` | Edit the paragraphs inside `.prose`. |
+| `#story` | Edit the paragraphs inside `.story-copy`. The `.story-lead` span styles the opening words. If replacing the photo of the couple, update both WebP files, image dimensions and alternative text. |
 | `#guests-of-honor` | Replace the pending messages with approved names and descriptions. |
 | `#seating` | Replace the pending message with headings for each table and guest lists once the assignments are final and approved for public display. |
 | `#church` | Update the venue, directions, address, image and time if needed. |
 | `#faq` | Replace the pending message with one `<details>` element per confirmed question. Use a `<summary>` for the question and a paragraph for the answer. |
 
-The custom properties at the top of `docs/styles.css` control the color palette, typography, spacing, widths and rules. The bundled Cormorant Garamond font is covered by the SIL Open Font License in `docs/assets/`. The photographs in that folder are metadata-stripped WebP exports of the supplied originals.
+The custom properties at the top of `docs/styles.css` control the color palette, typography, spacing, widths and rules. The site bundles Cormorant Garamond for headings and Lora for body text. Both SIL Open Font Licenses are in `docs/assets/`. The photographs in that folder are metadata-stripped WebP exports of the supplied originals.
 
 ## Pending details and privacy
 
