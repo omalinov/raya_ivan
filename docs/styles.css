@@ -332,6 +332,12 @@ main > section { position: relative; }
   width: clamp(7rem, 19vw, 11rem);
   margin-inline: auto;
 }
+.hero-divider {
+  gap: .45rem;
+  width: clamp(8.5rem, 22vw, 13rem);
+  margin-top: .45rem;
+  font-size: 1.05rem;
+}
 .menu-divider {
   position: absolute;
   inset: auto 0 -.57rem;
