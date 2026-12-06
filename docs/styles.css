@@ -182,16 +182,12 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.eyebrow + h1, .eyebrow + h2 { margin-top: .65rem; }
+.eyebrow + h2 { margin-top: .65rem; }
 .hero {
   padding-block: clamp(2.75rem, 7vw, 6.5rem);
 }
 .hero-copy {
   text-align: center;
-}
-.hero-copy .eyebrow {
-  font-size: clamp(1rem, 2vw, 1.3rem);
-  letter-spacing: .16em;
 }
 .hero h1 { font-size: clamp(3.95rem, 12vw, 7.5rem); letter-spacing: -.065em; }
 .hero h1 span, .site-footer a span { color: var(--accent); font-size: .74em; }
@@ -207,7 +203,6 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   width: min(100%, 33rem);
   margin: clamp(1rem, 2.5vw, 1.65rem) auto 0;
   padding-block: clamp(.7rem, 1.6vw, 1.15rem);
-  border-block: var(--line);
 }
 .countdown span { display: block; }
 .countdown span:first-child {
@@ -218,7 +213,7 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
 .countdown span:last-child {
   margin-top: .25rem;
   color: var(--muted);
-  font-size: clamp(.875rem, 2.8vw, 1rem);
+  font-size: clamp(1.0625rem, 4vw, 1.1875rem);
 }
 .hero-intro {
   max-width: 39ch;
@@ -230,7 +225,6 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   line-height: 1.5;
   text-wrap: pretty;
 }
-.hero-intro .text-link { margin-top: .25rem; }
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -369,8 +363,6 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
 
 .section-intro { max-width: 29ch; margin-top: 1rem; color: var(--muted); }
 .honor-list > div, .faq-list > * { padding-block: 1.15rem; border-bottom: var(--line); }
-.seating { text-align: center; }
-.seating-inner p { margin-top: 1rem; }
 
 .church { align-items: center; }
 .church p:not(.eyebrow) { max-width: 47ch; margin-top: 1rem; }
@@ -401,8 +393,14 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   .church img { aspect-ratio: 4 / 4.6; }
 }
 
+@media (width < 24rem) {
+  .countdown {
+    width: calc(100% + 1rem);
+    margin-inline: -.5rem;
+  }
+}
+
 @media (width < 48rem) and (height < 45rem) {
-  .hero-copy .eyebrow + h1 { margin-top: .4rem; }
   .hero h1 { font-size: clamp(3.5rem, 11vw, 5.5rem); }
   .hero-date { margin-top: .45rem; }
   .countdown { margin-top: .8rem; }

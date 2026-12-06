@@ -22,7 +22,6 @@ In `docs/index.html`, find sections by their IDs.
 | `#timetable` | Add or edit timeline entries in chronological order. Keep the displayed time and the `datetime` attribute in sync. |
 | `#story` | Edit the paragraphs inside `.story-copy`. The `.story-lead` span styles the opening words. If replacing the photo of the couple, update both WebP files, image dimensions and alternative text. |
 | `#guests-of-honor` | Replace the pending messages with approved names and descriptions. |
-| `#seating` | Replace the pending message with headings for each table and guest lists once the assignments are final and approved for public display. |
 | `#church` | Update the venue, directions, address, image and time if needed. |
 | `#faq` | Replace the pending message with one `<details>` element per confirmed question. Use a `<summary>` for the question and a paragraph for the answer. |
 
@@ -30,7 +29,7 @@ The custom properties at the top of `docs/styles.css` control the color palette,
 
 ## Pending details and privacy
 
-- The source did not include seating assignments or FAQ entries.
+- The source did not include FAQ entries.
 - The roles of кума and кум are supplied. Their names and the supplied description of the кума are held for approval. The source did not include a description of the кум.
 - The story excerpt omits identifying details about the couple’s child and unpublished family and financial anecdotes pending approval.
 - The source mentions attendance confirmation. This site provides guest information only.
