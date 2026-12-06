@@ -22,15 +22,12 @@
 }
 
 :root {
-  --paper: #f8f2e7;
-  --surface: #eee4d4;
+  --paper: #fff9f0;
   --ink: #211f1d;
   --muted: #59504a;
   --accent: #416124;
   --accent-tint: #e1e9d1;
   --dark: #26391e;
-  --on-dark-accent: #d7e8aa;
-  --light: #fff9f0;
   --rule: #c7bba7;
   --display: "Cormorant Garamond", Georgia, serif;
   --body: Lora, Georgia, serif;
@@ -72,7 +69,7 @@ a { color: inherit; }
   left: .6rem;
   padding: .6rem 1rem;
   background: var(--ink);
-  color: var(--light);
+  color: var(--paper);
   transform: translateY(-150%);
 }
 
@@ -246,8 +243,23 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
 .text-link:hover { text-decoration-thickness: 2px; }
 
 .section { padding-block: var(--section-space); }
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  width: clamp(7rem, 19vw, 11rem);
+  margin-inline: auto;
+  color: var(--accent);
+  font: .85rem/1 Georgia, serif;
+}
+.section-divider::before,
+.section-divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  content: "";
+}
 .split, .story-inner, .church { display: grid; gap: var(--gap); }
-.timetable, .faq { background: var(--surface); }
 .honor-list, .faq-list { border-top: var(--line); }
 
 .timetable-inner { max-width: 62rem; }
@@ -286,7 +298,7 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   height: .65rem;
   border: 2px solid var(--accent);
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--paper);
 }
 .timeline-icon { width: var(--timeline-icon-size); height: auto; }
 .timeline-details { padding-top: .55rem; }
@@ -314,7 +326,7 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   .timeline > li:nth-child(even) .timeline-details { grid-column: 1; text-align: right; }
 }
 
-.story { padding-top: 0; }
+.story { padding-top: clamp(2rem, 4vw, 4rem); }
 .story-image {
   width: min(100%, var(--story-image-width));
   justify-self: center;
@@ -355,11 +367,9 @@ html:has(.menu-toggle:not([hidden])) { --nav-height: 3.4rem; }
   letter-spacing: -.04em;
 }
 
-#guests-of-honor { border-top: var(--line); }
 .section-intro { max-width: 29ch; margin-top: 1rem; color: var(--muted); }
 .honor-list > div, .faq-list > * { padding-block: 1.15rem; border-bottom: var(--line); }
-.seating { color: var(--light); background: var(--dark); text-align: center; }
-.seating h2 { color: var(--on-dark-accent); }
+.seating { text-align: center; }
 .seating-inner p { margin-top: 1rem; }
 
 .church { align-items: center; }
