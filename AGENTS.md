@@ -69,13 +69,6 @@ Use a single scrolling page, with each section having a stable anchor ID. Mainta
 - Present the confirmed guests of honor or wedding party members, their roles and any supplied descriptions.
 - Design the layout to adapt to the actual number of people. Do not invent names, roles, relationships, portraits or descriptions.
 
-### 6. Seating arrangement — `#seating`
-
-- Display the actual seating plan in a format suitable for phones: table names/numbers and their associated guests, if provided and approved for public display.
-- If the data is substantial, an optional client-side guest-name filter may improve usability. The full plan must remain usable without filtering.
-- Do not invent assignments or present an unconfirmed plan as final.
-- Use a tasteful, non-identifying pending state if the seating plan has not been finalized or approved for publication.
-
 ### 7. Church info — `#church`
 
 - Present the confirmed church name, service time, address and relevant instructions as supplied.

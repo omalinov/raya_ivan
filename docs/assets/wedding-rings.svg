@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+<title id="title">Two intertwined olive-green wedding rings</title>
+<g fill="none" stroke="#777963" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 535.246 380.352 A 226 242 0 1 1 495.445 346.232"/>
+<path d="M 511.056 399.847 A 195 211 0 1 1 471.252 367.496"/>
+<path d="M 472.754 721.648 A 226 242 0 1 1 512.555 755.768"/>
+<path d="M 496.944 702.153 A 195 211 0 1 1 536.748 734.504"/>
+<path d="M 204 273 L 221 225 L 298 196 L 345 222 L 296 319 Z M 204 273 L 345 222 M 221 225 L 296 319 M 298 196 L 296 319 M 260 210 L 244 258 M 260 210 L 299 239" stroke-width="8.5"/>
+<path d="M 270 337 L 249 316 M 320 316 L 324 287" stroke-width="8.5"/>
+<path d="M 312.71 783.63 L 312.48 750.86 M 290.34 775.38 L 293.52 742.70 M 268.90 764.67 L 275.44 732.43 M 248.62 751.63 L 258.46 720.17 M 229.73 736.38 L 242.76 706.07 M 808.63 703.30 L 790.16 675.91 M 792.81 722.12 L 777.23 693.01 M 775.23 739.07 L 762.72 708.54 M 756.09 753.96 L 746.79 722.35 M 735.60 766.62 L 729.61 734.28" stroke-width="4.2" opacity=".8"/>
+</g>
+</svg>
