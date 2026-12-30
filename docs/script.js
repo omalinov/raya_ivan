@@ -88,7 +88,62 @@ function playInvitation() {
   window.addEventListener('resize', finish, options);
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', finish, options);
 
+  // Match the printed lettering to its final position on the page.
+  const card = cover.querySelector('.envelope-card');
+  const title = document.querySelector('#hero-title');
+  const date = document.querySelector('.hero-date');
+  const cardTitle = card.querySelector('.card-title');
+  const cardDate = card.querySelector('.card-date');
+  cardTitle.innerHTML = title.innerHTML;
+  cardDate.textContent = date.textContent;
+
+  function alignLettering() {
+    if (listeners.signal.aborted) return;
+    const center = cover.clientHeight / 2;
+    for (const [print, target, size] of [[cardTitle, title, .12], [cardDate, date, .055]]) {
+      const rect = target.getBoundingClientRect();
+      print.style.setProperty('--page-y', `${rect.top + rect.height / 2 - center}px`);
+      print.style.setProperty('--print-scale', card.clientWidth * size / parseFloat(getComputedStyle(target).fontSize));
+    }
+  }
+
+  alignLettering();
+  document.fonts.ready.then(alignLettering);
   root.classList.replace('invitation-pending', 'invitation-running');
 }
 
 playInvitation();
+
+const timeline = document.querySelector('.timeline');
+const timelineMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+function updateTimeline() {
+  // The line and each marker share the same fill edge at mid-screen.
+  const midpoint = window.innerHeight / 2;
+  const rows = [timeline, ...timeline.children];
+  const positions = rows.map(row => row.getBoundingClientRect());
+  rows.forEach((row, index) => {
+    const { top, height } = positions[index];
+    const fill = Math.max(0, Math.min(height, midpoint - top));
+    const value = `${fill}px`;
+    if (row.style.getPropertyValue('--fill') !== value) {
+      row.style.setProperty('--fill', value);
+    }
+  });
+}
+
+function syncTimelineMotion() {
+  timeline.toggleAttribute('data-progress', timelineMotion.matches);
+  if (timelineMotion.matches) {
+    updateTimeline();
+    window.addEventListener('scroll', updateTimeline, { passive: true });
+    window.addEventListener('resize', updateTimeline);
+  } else {
+    window.removeEventListener('scroll', updateTimeline);
+    window.removeEventListener('resize', updateTimeline);
+  }
+}
+
+timelineMotion.addEventListener('change', syncTimelineMotion);
+window.addEventListener('load', syncTimelineMotion);
+syncTimelineMotion();

@@ -19,7 +19,7 @@ In `docs/index.html`, find sections by their IDs.
 | Section | What to edit |
 | --- | --- |
 | `#hero` | Title, date and introduction. Update the date in the page title, metadata, welcome text and story too. Set the countdown target separately in `data-countdown-to` with the correct Bulgarian UTC offset. The timer is set to 14:00 on the wedding day (EEST, UTC+03:00). |
-| Opening animation | Replace `docs/assets/stamp.svg` to change the monogram, or edit the centered 3D envelope, its dark green sampled from `assets/1.png`, and the 3.5-second opening and fade-in sequence in `docs/styles.css`. The seal appears only during the opening animation. The hero shows the final layout immediately when reduced motion is enabled. |
+| Opening animation | Replace `docs/assets/stamp.svg` to change the monogram, or edit the hero heading and date in `docs/index.html`. The opening card uses both automatically. `alignLettering` in `docs/script.js` lines them up with the page as the paper expands. The paper texture is `docs/assets/paper-grain.svg`. Adjust the folds, dark green stock and 3.5-second opening sequence in `docs/styles.css`. The seal appears only during the opening animation. The hero shows the final layout immediately when reduced motion is enabled. |
 | `#timetable` | Add or edit timeline entries in chronological order. Keep the displayed time and the `datetime` attribute in sync. |
 | `#story` | Edit the paragraphs inside `.story-copy`. The `.story-lead` span styles the opening words. If replacing the photo of the couple, update both WebP files, image dimensions and alternative text. |
 | `#colors` | Edit the dress code and the swatch names and colors in `.wedding-palette`. |
@@ -32,7 +32,7 @@ The custom properties at the top of `docs/styles.css` control the color palette,
 ## Pending details and privacy
 
 - The source did not include FAQ entries.
-- The RSVP button points to Google as a placeholder. Replace its link in `docs/index.html` when the RSVP form is ready.
+- The opening RSVP button links to `#rsvp`. Update the deadline, Google Forms iframe and direct link together in the footer. Google hosts the form and receives responses. Check guest access and response privacy before publishing.
 - GitHub Pages files and public repository history are publicly accessible. Keep original inputs and unpublished guest information in the ignored `source/` directory. No source files were tracked when the site was prepared. Review the approved photos and text before pushing.
 
 ## GitHub Pages
