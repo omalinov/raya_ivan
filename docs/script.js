@@ -85,7 +85,8 @@ function playInvitation() {
   cover.addEventListener('pointerdown', finish, options);
   document.addEventListener('focusin', finish, options);
   window.addEventListener('scroll', finish, { ...options, passive: true });
-  window.addEventListener('resize', finish, options);
+  // Mobile browser chrome can change the viewport during the opening.
+  window.addEventListener('resize', alignLettering, options);
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', finish, options);
 
   // Match the printed lettering to its final position on the page.
