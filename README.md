@@ -27,7 +27,7 @@ In `docs/index.html`, find sections by their IDs.
 | `#location` | Update the reception and church details, including the photos and Google Maps links for both rows. The church block also has the `#church` anchor. |
 | `#faq` | Replace the pending message with one `<details>` element per confirmed question. Use a `<summary>` for the question and a paragraph for the answer. |
 
-The custom properties at the top of `docs/styles.css` control the color palette, typography, spacing, widths and rules. The site bundles Cormorant Garamond for headings and Lora for body text. Both SIL Open Font Licenses are in `docs/assets/`. The couple and church photos are metadata-stripped WebP exports of supplied originals. The castle photo is supplied as `docs/assets/palitra.jpg`. Each section uses WebP copies of `assets/1.png` and `assets/2.png` as leaf backgrounds. Adjust the placement and opacity in the `.section-leaves` rules.
+The custom properties at the top of `docs/styles.css` control the color palette, typography, spacing, widths and rules. The site bundles Cormorant Garamond for headings and Lora for body text. The display font retains all encoded characters, default shaping features, lining figures and tabular digits. Both SIL Open Font Licenses are in `docs/assets/`. The couple and church photos are metadata-stripped WebP exports of supplied originals. The castle photo is supplied as `docs/assets/palitra.jpg`. Each section uses WebP copies of `art-source/1.png` and `art-source/2.png` as leaf backgrounds. Adjust the placement and opacity in the `.section-leaves` rules.
 
 ## Pending details and privacy
 

@@ -13,7 +13,9 @@
       setTimeout(() => document.documentElement.classList.remove('invitation-pending'), 3500);
     }
   </script>
-  <link rel="icon" href="./assets/stamp.svg" type="image/png">
+  <link rel="icon" href="./assets/stamp.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/lora-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
 </head>
@@ -240,7 +242,7 @@
       <p>Моля потвърдете присъствието си най-късно до <strong><time datetime="2027-07-28">28 юли 2027г.</time></strong></p>
       <iframe class="rsvp-form" title="Потвърждение на присъствие"
         src="https://docs.google.com/forms/d/e/1FAIpQLSdoz4Gh8bIvoL0Ono9yWMhaLeWKr5aY0aIgJeFdq9c37ejb1w/viewform?embedded=true"
-        width="640" height="753" loading="eager"></iframe>
+        width="640" height="753" loading="eager" fetchpriority="low"></iframe>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSdoz4Gh8bIvoL0Ono9yWMhaLeWKr5aY0aIgJeFdq9c37ejb1w/viewform" target="_blank" rel="noopener">Отвори формуляра в нов раздел</a>
       <p class="footer-signature">Рая <span>и</span> Иван</p>
     </div>

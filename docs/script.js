@@ -39,10 +39,9 @@ syncMenu();
 
 const countdown = document.querySelector('[data-countdown-to]');
 const weddingTime = Date.parse(countdown.dataset.countdownTo);
-const days = countdown.querySelector('[data-days]');
-const hours = countdown.querySelector('[data-hours]');
-const minutes = countdown.querySelector('[data-minutes]');
-const seconds = countdown.querySelector('[data-seconds]');
+const countdownFields = countdown.querySelectorAll('[data-days], [data-hours], [data-minutes], [data-seconds]');
+let countdownTimer;
+let countdownNear = true;
 
 function updateCountdown() {
   const remaining = Math.ceil((weddingTime - Date.now()) / 1000);
@@ -51,14 +50,22 @@ function updateCountdown() {
     return;
   }
 
-  days.textContent = String(Math.floor(remaining / 86400));
-  hours.textContent = String(Math.floor(remaining / 3600) % 24).padStart(2, '0');
-  minutes.textContent = String(Math.floor(remaining / 60) % 60).padStart(2, '0');
-  seconds.textContent = String(remaining % 60).padStart(2, '0');
-  countdown.hidden = false;
-  window.setTimeout(updateCountdown, 1000 - (Date.now() % 1000));
+  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
+    Math.floor(remaining / 60) % 60, remaining % 60];
+  countdownFields.forEach((field, index) => {
+    const value = String(values[index]).padStart(index ? 2 : 1, '0');
+    if (field.textContent !== value) field.textContent = value;
+  });
+  if (countdown.hidden) countdown.hidden = false;
+  countdownTimer = window.setTimeout(updateCountdown, 1000 - (Date.now() % 1000));
 }
 
+function syncCountdown() {
+  clearTimeout(countdownTimer);
+  if (countdownNear && !document.hidden) updateCountdown();
+}
+
+// Reserve the countdown's space before measuring the opening animation.
 updateCountdown();
 
 function playInvitation() {
@@ -101,10 +108,15 @@ function playInvitation() {
   function alignLettering() {
     if (listeners.signal.aborted) return;
     const center = cover.clientHeight / 2;
+    const width = card.clientWidth;
+    const measurements = [];
     for (const [print, target, size] of [[cardTitle, title, .12], [cardDate, date, .055]]) {
       const rect = target.getBoundingClientRect();
-      print.style.setProperty('--page-y', `${rect.top + rect.height / 2 - center}px`);
-      print.style.setProperty('--print-scale', card.clientWidth * size / parseFloat(getComputedStyle(target).fontSize));
+      measurements.push([print, rect.top + rect.height / 2 - center, width * size / parseFloat(getComputedStyle(target).fontSize)]);
+    }
+    for (const [print, offset, scale] of measurements) {
+      print.style.setProperty('--page-y', `${offset}px`);
+      print.style.setProperty('--print-scale', scale);
     }
   }
 
@@ -118,15 +130,16 @@ playInvitation();
 const timeline = document.querySelector('.timeline');
 const timelineMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
+const timelineRows = [timeline, ...timeline.children];
+let timelineNear = !('IntersectionObserver' in window);
+
 function updateTimeline() {
-  // The line and each marker share the same fill edge at mid-screen.
+  // Read geometry together, then paint only the markers that changed.
   const midpoint = window.innerHeight / 2;
-  const rows = [timeline, ...timeline.children];
-  const positions = rows.map(row => row.getBoundingClientRect());
-  rows.forEach((row, index) => {
+  const positions = timelineRows.map(row => row.getBoundingClientRect());
+  timelineRows.forEach((row, index) => {
     const { top, height } = positions[index];
-    const fill = Math.max(0, Math.min(height, midpoint - top));
-    const value = `${fill}px`;
+    const value = `${Math.max(0, Math.min(height, midpoint - top))}px`;
     if (row.style.getPropertyValue('--fill') !== value) {
       row.style.setProperty('--fill', value);
     }
@@ -135,7 +148,7 @@ function updateTimeline() {
 
 function syncTimelineMotion() {
   timeline.toggleAttribute('data-progress', timelineMotion.matches);
-  if (timelineMotion.matches) {
+  if (timelineNear && timelineMotion.matches) {
     updateTimeline();
     window.addEventListener('scroll', updateTimeline, { passive: true });
     window.addEventListener('resize', updateTimeline);
@@ -146,5 +159,22 @@ function syncTimelineMotion() {
 }
 
 timelineMotion.addEventListener('change', syncTimelineMotion);
-window.addEventListener('load', syncTimelineMotion);
+document.addEventListener('visibilitychange', syncCountdown);
 syncTimelineMotion();
+
+// Resume just before either section comes back into view.
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === countdown) {
+        countdownNear = entry.isIntersecting;
+        syncCountdown();
+      } else {
+        timelineNear = entry.isIntersecting;
+        syncTimelineMotion();
+      }
+    }
+  }, { rootMargin: '200px 0px' });
+  observer.observe(countdown);
+  observer.observe(timeline);
+}
